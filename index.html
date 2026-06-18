@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Practice Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>MCQ Practice Quiz</h1>
+            </div>
+            <div class="header-right">
+                <div class="header-stat">Total <span id="totalCount">0</span></div>
+                <div class="header-stat">Score <span id="scoreCount">0</span></div>
+                <div class="header-stat">Streak <span id="streakCount">0</span></div>
+            </div>
+        </header>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <select id="topicFilter" class="filter-select">
+                <option value="all">All topics (589 questions)</option>
+                <option value="Cryptography">Cryptography (92 questions)</option>
+                <option value="Network">Network (80 questions)</option>
+                <option value="Database">Database (57 questions)</option>
+                <option value="Data Link">Data Link (29 questions)</option>
+                <option value="Authentication">Authentication (12 questions)</option>
+                <option value="Security">Security (2 questions)</option>
+                <option value="General">General (317 questions)</option>
+            </select>
+            <button id="shuffleBtn" class="filter-btn">Shuffle</button>
+            <button id="resetBtn" class="filter-btn">Reset</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <span class="progress-text">Question <span id="currentNum">1</span> of <span id="totalNum">589</span></span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+
+        <!-- Question Section -->
+        <div class="question-section">
+            <div class="question-number">#<span id="qNumber">1</span></div>
+            <h2 class="question-text" id="questionText"></h2>
+        </div>
+
+        <!-- Options Section -->
+        <div class="options-section" id="optionsContainer"></div>
+
+        <!-- Answer Display -->
+        <div class="answer-display" id="answerDisplay" style="display: none;">
+            <div class="answer-result" id="answerResult"></div>
+            <div class="answer-explanation" id="answerExplanation"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="previousQuestion()">Previous</button>
+            <button class="nav-btn primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+            <button class="nav-btn" id="skipBtn" onclick="skipQuestion()">Skip</button>
+        </div>
+
+        <!-- Jump to Question -->
+        <div class="jump-section">
+            <input type="number" id="jumpInput" min="1" max="589" placeholder="Jump to question...">
+            <button class="nav-btn" onclick="jumpToQuestion()">Go</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
